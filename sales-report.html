@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Report</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="dashboard.html">🏠 Dashboard</a>
+    <a href="sales-report.html">📊 Sales Report</a>
+</div>
+
+<h1 style="text-align:center;">
+📊 Sales Report
+</h1>
+
+<table class="sales-table">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Amount</th>
+        </tr>
+    </thead>
+
+    <tbody id="sales-body">
+    </tbody>
+
+</table>
+
+<script>
+
+async function loadSales(){
+
+    const response = await fetch(
+        "https://edtech-backend-rr86.onrender.com/sales"
+    );
+
+    const sales = await response.json();
+
+    let rows = "";
+
+    sales.forEach(sale => {
+
+        rows += `
+        <tr>
+            <td>${sale.id}</td>
+            <td>${sale.student_name}</td>
+            <td>${sale.course_name}</td>
+            <td>₹${sale.amount}</td>
+        </tr>
+        `;
+    });
+
+    document.getElementById(
+        "sales-body"
+    ).innerHTML = rows;
+}
+
+loadSales();
+
+</script>
+
+</body>
+</html>

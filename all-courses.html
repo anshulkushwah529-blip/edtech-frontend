@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Courses</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+
+    <a href="student-dashboard.html">🏠 Dashboard</a>
+
+    <a href="all-courses.html">📚 All Courses</a>
+
+    <a href="mycourses.html">📖 My Courses</a>
+
+    <a href="profile.html">👤 Profile</a>
+
+</div>
+
+<h1 style="text-align:center;">
+📚 Available Courses
+</h1>
+
+<div class="course-card">
+
+    <h2>☕ Java Full Stack</h2>
+
+    <p>Price: ₹1999</p>
+
+   <button onclick="buyCourse('Java Full Stack',1999)">
+    Buy Now
+</button>
+
+</div>
+
+<div class="course-card">
+
+    <h2>🐍 Python Development</h2>
+
+    <p>Price: ₹1499</p>
+
+    <button onclick="buyCourse('Python Development',1499)">
+    Buy Now
+    </button>
+
+</div>
+
+<div class="course-card">
+
+    <h2>🌐 Web Development</h2>
+
+    <p>Price: ₹2499</p>
+
+    <button onclick="buyCourse('Web Development',2499)">
+    Buy Now
+</button>
+
+</div>
+
+<script>
+
+async function buyCourse(courseName, price){
+
+    const response = await fetch(
+        "https://edtech-backend-rr86.onrender.com/sales",
+        {
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+
+                student_name:"Anshul",
+
+                course_name:courseName,
+
+                amount:price
+
+            })
+        }
+    );
+
+    const data = await response.json();
+
+    alert("Course Purchased Successfully!");
+
+    window.location.href = "payment.html";
+}
+
+</script>
+
+</body>
+</html>

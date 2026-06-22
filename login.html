@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EdTech LMS Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-container">
+
+    <div class="login-box">
+
+        <h1>🎓 EdTech LMS</h1>
+
+        <p>Welcome Back</p>
+
+        <input type="text"
+               id="username"
+               placeholder="👤 Username">
+
+        <input type="password"
+               id="password"
+               placeholder="🔒 Password">
+
+        <select id="role">
+
+            <option value="Admin">
+                Admin
+            </option>
+
+            <option value="Student">
+                Student
+            </option>
+
+        </select>
+
+        <button onclick="showMessage()">
+            Login
+        </button>
+
+        <p>
+            Admin Login:<br>
+            Username: admin<br>
+            Password: 1234
+        </p>
+
+        <p>
+            Student Login:<br>
+            Username: student<br>
+            Password: 1234
+        </p>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
